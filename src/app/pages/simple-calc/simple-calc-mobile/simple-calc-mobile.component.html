@@ -20,6 +20,10 @@
       </div>
     </div>
 
+    @if (!overlay.isAnyOpen() && !store.isEditingCustomSet()) {
+      <app-team-pokemon-picker class="team-pokemon-picker-row" (pokemonSelected)="selectTeamPokemon($event)" />
+    }
+
     <div class="attacker-header" [hidden]="overlay.kind() === 'moves' || overlay.kind() === 'abilities' || overlay.kind() === 'items'">
       <app-pokemon-search-input
         [fitContent]="true"

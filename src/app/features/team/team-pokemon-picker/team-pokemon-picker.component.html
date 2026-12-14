@@ -1,0 +1,13 @@
+@if (selectedTeam(); as team) {
+  <div class="team-pokemon-picker" [class.reverse]="reverse()" data-cy="team-pokemon-picker">
+    <app-input-select class="team-select" data-cy="team-pokemon-picker-team" label="Team" leftLabel="true" [allValues]="teamOptions()" [value]="team.id" (valueChange)="chosenTeamId.set($event)" />
+    <div class="team-pokemon-buttons">
+      @for (member of team.teamMembers; track member.pokemon.id) {
+        <button type="button" class="team-pokemon-button" [attr.data-cy]="'team-pokemon-' + member.pokemon.name" (click)="pokemonSelected.emit(member.pokemon)">
+          <app-pokemon-sprite [name]="member.pokemon.name" />
+          <span class="team-pokemon-name">{{ member.pokemon.name | localizeName: "pokemonWithoutSuffix" }}</span>
+        </button>
+      }
+    </div>
+  </div>
+}

@@ -213,3 +213,9 @@
     font-weight: 500 !important;
   }
 }
+
+.team-pokemon-picker-row {
+  display: block;
+  padding: 0 var(--space-md);
+  background-color: var(--background);
+}

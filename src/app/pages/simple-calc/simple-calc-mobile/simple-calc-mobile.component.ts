@@ -31,6 +31,7 @@ import { MobileBuildEditingService } from "@features/pokemon-build/mobile-build-
 import { CalcTab } from "@shared/mobile-calc-shell/calc-tab"
 import { MobileCalcShellComponent } from "@shared/mobile-calc-shell/mobile-calc-shell.component"
 import { PokemonSearchInputComponent } from "@shared/pokemon-search-input/pokemon-search-input.component"
+import { TeamPokemonPickerComponent } from "@features/team/team-pokemon-picker/team-pokemon-picker.component"
 import { CloseTableButtonComponent } from "@shared/close-table-button/close-table-button.component"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
@@ -55,6 +56,7 @@ type SimpleCalcTab = "results" | "field"
     ImportPokemonButtonComponent,
     ExportPokemonButtonComponent,
     SaveSetButtonComponent,
+    TeamPokemonPickerComponent,
     FieldComponent,
     PokemonCardComponent,
     NgClass,
@@ -210,6 +212,10 @@ export class SimpleCalcMobileComponent implements OnDestroy {
     } else {
       this.store.changeRightPokemon(singlePokemon)
     }
+  }
+
+  selectTeamPokemon(pokemon: Pokemon) {
+    this.store.changePokemon(this.currentPokemon().id, pokemon)
   }
 
   handleOptimizeRequest(event: { updateNature: boolean; keepOffensiveSps: boolean; survivalThreshold: number }) {

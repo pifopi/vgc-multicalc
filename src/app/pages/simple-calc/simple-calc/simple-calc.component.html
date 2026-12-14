@@ -19,6 +19,7 @@
   data-cy="right-damage-result" />
 
 <app-widget data-cy="left-pokemon">
+  <app-team-pokemon-picker data-cy="left-team-pokemon-picker" (pokemonSelected)="leftTeamPokemonSelected($event)" />
   <div class="pokemon-actions pokemon-actions-left">
     <app-save-set-button [pokemonId]="store.leftPokemon().id" [showMatchingSet]="true" (openPokemonTable)="openLeftPokemonTable()" />
     <app-import-pokemon-button (pokemonImportedEvent)="leftPokemonImported($event)" />
@@ -45,6 +46,7 @@
 </app-widget>
 
 <app-widget data-cy="right-pokemon">
+  <app-team-pokemon-picker data-cy="right-team-pokemon-picker" [reverse]="true" (pokemonSelected)="rightTeamPokemonSelected($event)" />
   <div class="pokemon-actions pokemon-actions-right">
     <app-import-pokemon-button (pokemonImportedEvent)="rightPokemonImported($event)" />
     <app-export-pokemon-button [pokemonId]="store.rightPokemon().id" />

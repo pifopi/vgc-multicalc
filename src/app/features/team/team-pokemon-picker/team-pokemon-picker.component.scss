@@ -1,0 +1,53 @@
+.team-pokemon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.reverse {
+  flex-direction: row-reverse;
+
+  .team-pokemon-buttons {
+    flex-direction: row-reverse;
+  }
+}
+
+.team-select {
+  width: 14em;
+  flex-shrink: 0;
+}
+
+.team-pokemon-buttons {
+  display: flex;
+  flex: 1 1 20em;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.team-pokemon-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  app-pokemon-sprite {
+    --sprite-size: var(--sprite-xs);
+  }
+
+  &:hover {
+    font-weight: 500;
+    background-color: var(--highlight);
+  }
+}
+
+.team-pokemon-name {
+  font-size: var(--font-size-sm);
+}

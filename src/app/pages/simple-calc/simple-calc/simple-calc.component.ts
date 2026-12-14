@@ -17,12 +17,13 @@ import { Pokemon } from "@multicalc/model"
 import { Stats } from "@multicalc/types"
 import { DamageResultComponent } from "@pages/simple-calc/damage-result/damage-result.component"
 import { SimpleCalcService } from "@pages/simple-calc/simple-calc.service"
+import { TeamPokemonPickerComponent } from "@features/team/team-pokemon-picker/team-pokemon-picker.component"
 
 @Component({
   selector: "app-simple-calc",
   templateUrl: "./simple-calc.component.html",
   styleUrls: ["./simple-calc.component.scss"],
-  imports: [WidgetComponent, DamageResultComponent, ImportPokemonButtonComponent, ExportPokemonButtonComponent, SaveSetButtonComponent, PokemonBuildComponent, FieldComponent],
+  imports: [WidgetComponent, DamageResultComponent, ImportPokemonButtonComponent, ExportPokemonButtonComponent, SaveSetButtonComponent, PokemonBuildComponent, FieldComponent, TeamPokemonPickerComponent],
   providers: [FieldStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "simple" }]
 })
 export class SimpleCalcComponent {
@@ -159,6 +160,14 @@ export class SimpleCalcComponent {
 
   rightPokemonImported(pokemon: Pokemon | Pokemon[]) {
     this.store.changeRightPokemon(pokemon as Pokemon)
+  }
+
+  leftTeamPokemonSelected(pokemon: Pokemon) {
+    this.store.changePokemon(this.store.leftPokemon().id, pokemon)
+  }
+
+  rightTeamPokemonSelected(pokemon: Pokemon) {
+    this.store.changePokemon(this.store.rightPokemon().id, pokemon)
   }
 
   openLeftPokemonTable() {
